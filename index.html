@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rostyslav Melnyk – UI/UX Designer</title>
+  <style>
+    :root {
+      --bg-color: #1a1a1a;
+      --card-color: #222222;
+      --accent: #ff6b35;
+      --text-primary: #f5f5f5;
+      --text-muted: #b3b3b3;
+      --border-subtle: #333333;
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0)
+      );
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.3rem;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+      padding-top: 4rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent));
+      box-shadow: 0 0 12px rgba(255, 107, 53, 0.7);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text {
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 2rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #121212;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background-color 0.12s ease;
+    }
+
+    .btn-primary span {
+      font-size: 1.1rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 40px rgba(255, 107, 53, 0.42);
+      background-color: #ff7c4d;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.65rem 1.3rem;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      background: transparent;
+      transition: border-color 0.15s ease, color 0.15s ease,
+        background-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+      background-color: rgba(255, 107, 53, 0.06);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-item span {
+      display: block;
+    }
+
+    .hero-meta-label {
+      font-size: 0.72rem;
+      opacity: 0.7;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-meta-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hero-right {
+      justify-self: center;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at 0% 0%, rgba(255, 107, 53, 0.14), transparent),
+        linear-gradient(145deg, #262626, #1b1b1b);
+      border-radius: 1.8rem;
+      padding: 1.6rem 1.5rem 1.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-card-tag-badge {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.5rem;
+      color: var(--accent);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-card-main {
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 1.2rem;
+      background: radial-gradient(circle at 25% 0%, #ffffff, #ffb093);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-avatar:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 100%, rgba(255, 107, 53, 0.65), transparent);
+      mix-blend-mode: soft-light;
+      opacity: 0.8;
+    }
+
+    .hero-card-text h2 {
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-card-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.3rem 0.75rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(255, 107, 53, 0.7);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card-footer span strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hero-card-chip {
+      border-radius: 999px;
+      padding: 0.25rem 0.8rem;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .about-text {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .about-text p + p {
+      margin-top: 1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+
+    .about-stat {
+      padding: 0.9rem 0.95rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, #202020, #171717);
+    }
+
+    .about-stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .about-stat-value {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #202020;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      opacity: 0.8;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .skills-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 0.9rem;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(
+          circle at 0 0,
+          rgba(255, 107, 53, 0.22),
+          transparent 55%
+        ),
+        #202020;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .skills-card.primary {
+      border-color: rgba(255, 107, 53, 0.7);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+    }
+
+    .skills-card-name {
+      font-weight: 500;
+    }
+
+    .skills-card-level {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .skills-pill {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: linear-gradient(145deg, #222222, #181818);
+      border-radius: 1.1rem;
+      border: 1px solid var(--border-subtle);
+      padding: 1.2rem 1.1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease,
+        border-color 0.16s ease;
+      cursor: default;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 107, 53, 0.8);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .project-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .project-description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .project-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+    }
+
+    .project-pill {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 107, 53, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(255, 107, 53, 0.4);
+    }
+
+    .contact-card {
+      border-radius: 1.3rem;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 0 0, rgba(255, 107, 53, 0.18), transparent 55%),
+        linear-gradient(145deg, #232323, #171717);
+      padding: 1.8rem 1.7rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-text {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+    }
+
+    .contact-info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-email {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--accent);
+      word-break: break-all;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .contact-email::after {
+      content: "↗";
+      font-size: 0.9rem;
+    }
+
+    .contact-meta {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+    }
+
+    .contact-meta-item span {
+      display: block;
+    }
+
+    .contact-meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.7;
+      margin-bottom: 0.12rem;
+    }
+
+    .contact-meta-value {
+      color: var(--text-primary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.6rem 1.5rem 2.1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      box-shadow: 0 0 12px rgba(255, 107, 53, 0.7);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 3rem;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding-inline: 1.1rem;
+      }
+
+      .section {
+        padding-inline: 1.1rem;
+        padding-top: 2.75rem;
+        padding-bottom: 2.75rem;
+      }
+
+      .hero {
+        gap: 2.3rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-card {
+        padding: 1.5rem 1.3rem 1.6rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      footer {
+        padding-inline: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <div class="logo">Rostyslav&nbsp;Melnyk</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section hero" id="top">
+        <div class="hero-left">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>Available for new projects</span>
+          </div>
+          <h1 class="hero-title">Rostyslav&nbsp;Melnyk</h1>
+          <div class="hero-subtitle">UI/UX Designer</div>
+          <p class="hero-text">
+            I design interfaces that feel effortless to use and visually
+            cohesive across platforms. My focus is on clear information
+            architecture, thoughtful interaction patterns, and pixel-perfect
+            execution that supports real user needs.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })">
+              View selected work <span>↘</span>
+            </button>
+            <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })">
+              Get in touch
+            </button>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Focus</span>
+              <span class="hero-meta-value">Product &amp; Mobile Design</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Tools</span>
+              <span class="hero-meta-value">Figma · Adobe Suite</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card" aria-hidden="true">
+            <div class="hero-card-tag">
+              <span class="hero-card-tag-badge">UX</span>
+              <span>Selected work snapshot</span>
+            </div>
+            <div class="hero-card-main">
+              <div class="hero-avatar">
+                <span>RM</span>
+              </div>
+              <div class="hero-card-text">
+                <h2>Designing calm, clear interfaces</h2>
+                <p>Product thinking · Visual craft</p>
+                <div class="hero-card-pill">
+                  <span class="hero-card-pill-dot"></span>
+                  <span>From idea to handoff</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <span>
+                Briefs translated into <strong>usable journeys</strong>
+              </span>
+              <span class="hero-card-chip">UI · UX · Systems</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">About</div>
+            <h2 class="section-title">Design with intention and clarity</h2>
+          </div>
+          <p class="section-description">
+            I combine UX strategy with strong visual design to create digital
+            products that are intuitive, accessible, and visually consistent.
+          </p>
+        </div>
+        <div class="about-layout">
+          <div class="about-text">
+            <p>
+              From early discovery to polished handoff, I work closely with
+              stakeholders and developers to make sure every screen has a clear
+              purpose. I enjoy structuring complex flows into simple, guided
+              experiences that feel natural to users.
+            </p>
+            <p>
+              My process usually involves mapping user journeys, exploring
+              multiple interaction options, and validating decisions through
+              prototypes. I care a lot about micro-interactions, states, and
+              empty screens—small details that make products feel alive.
+            </p>
+          </div>
+          <div class="about-aside">
+            <div class="about-grid">
+              <div class="about-stat">
+                <div class="about-stat-label">Core strengths</div>
+                <div class="about-stat-value">Flows &amp; systems</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-label">Working style</div>
+                <div class="about-stat-value">Collaborative</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-label">What I enjoy</div>
+                <div class="about-stat-value">Designing product stories</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-label">Currently focused on</div>
+                <div class="about-stat-value">Scalable design systems</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Skills</div>
+            <h2 class="section-title">Tools &amp; disciplines</h2>
+          </div>
+          <p class="section-description">
+            A mix of product thinking, interaction design, and visual craft
+            to move from rough ideas to tested interfaces.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skills-card primary">
+            <div>
+              <div class="skills-card-name">Figma</div>
+              <div class="skills-card-level">Design systems · Components</div>
+            </div>
+            <div class="skills-pill">Core tool</div>
+          </div>
+          <div class="skills-card">
+            <div>
+              <div class="skills-card-name">UI Design</div>
+              <div class="skills-card-level">Visual hierarchy · Layout</div>
+            </div>
+          </div>
+          <div class="skills-card">
+            <div>
+              <div class="skills-card-name">UX Design</div>
+              <div class="skills-card-level">Flows · User journeys</div>
+            </div>
+          </div>
+          <div class="skills-card">
+            <div>
+              <div class="skills-card-name">Wireframing</div>
+              <div class="skills-card-level">Low-fi exploration</div>
+            </div>
+          </div>
+          <div class="skills-card">
+            <div>
+              <div class="skills-card-name">Prototyping</div>
+              <div class="skills-card-level">Interactions · Validation</div>
+            </div>
+          </div>
+          <div class="skills-card">
+            <div>
+              <div class="skills-card-name">Photoshop</div>
+              <div class="skills-card-level">Visual assets · Mockups</div>
+            </div>
+          </div>
+          <div class="skills-card">
+            <div>
+              <div class="skills-card-name">Illustrator</div>
+              <div class="skills-card-level">Icons · Vector graphics</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Projects</div>
+            <h2 class="section-title">Selected work</h2>
+          </div>
+          <p class="section-description">
+            A snapshot of recent product and web design work. Each project
+            focuses on clear goals, usable flows, and strong visual identity.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-tag">Mobile app</div>
+            <h3 class="project-title">Pulse – Event app</h3>
+            <p class="project-description">
+              A mobile app for discovering and tracking events with a focus on
+              clean navigation, clear hierarchy, and fast decision making for
+              busy users.
+            </p>
+            <div class="project-meta">
+              <span class="project-label">Scope</span>
+              <span class="project-pill">End-to-end product UX</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-tag">Mobile app</div>
+            <h3 class="project-title">PawPal – Pet app</h3>
+            <p class="project-description">
+              A companion app helping pet owners track routines and health,
+              using soft visual language and friendly micro-interactions to
+              build trust.
+            </p>
+            <div class="project-meta">
+              <span class="project-label">Focus</span>
+              <span class="project-pill">Onboarding &amp; retention</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-tag">Website</div>
+            <h3 class="project-title">Coffee Roasting Company – Website</h3>
+            <p class="project-description">
+              A modern marketing site for a specialty coffee brand, balancing
+              storytelling with clear product discovery and ordering flows.
+            </p>
+            <div class="project-meta">
+              <span class="project-label">Role</span>
+              <span class="project-pill">UI/UX &amp; visual identity</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Contact</div>
+            <h2 class="section-title">Let’s talk about your next product</h2>
+          </div>
+          <p class="section-description">
+            Whether you need help shaping a new idea or refining an existing
+            product, I’m open to collaborations, freelance work, and full-time
+            opportunities.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <h3 class="contact-title">Share a brief and I’ll respond with next steps</h3>
+            <p class="contact-text">
+              Include a short description of your product, timeline, and what
+              you’re looking for help with. I’ll get back with a few options
+              for how we could work together.
+            </p>
+          </div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <a class="contact-email" href="mailto:rokfor345@gmail.com">
+              rokfor345@gmail.com
+            </a>
+            <div class="contact-meta">
+              <div class="contact-meta-item">
+                <span class="contact-meta-label">Preferred topics</span>
+                <span class="contact-meta-value">Product, mobile, web UI/UX</span>
+              </div>
+              <div class="contact-meta-item">
+                <span class="contact-meta-label">Collaboration</span>
+                <span class="contact-meta-value">Remote &amp; hybrid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Rostyslav Melnyk. All rights reserved.</div>
+        <div class="footer-right">
+          <span class="footer-dot"></span>
+          <span>Designing calm, considered experiences.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer; optional and unobtrusive
+    (function () {
+      var yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+</body>
+</html>
